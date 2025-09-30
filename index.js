@@ -1,51 +1,14 @@
 let log = console.log
-const bookList = document.getElementById("bookList")
+// const bookList = document.getElementById("bookList")
 const newBookButton = document.getElementById("newBookButton")
-const submitNewBookButton = document.getElementById("submitNewBookButton")
-const debugButton = document.getElementById("debugButton")
+// const submitNewBookButton = document.getElementById("submitNewBookButton")
+// const debugButton = document.getElementById("debugButton")
 const dialog = document.getElementById("newBookDialog")
 const form = document.getElementById("newBookForm")
 const closeFormButton = document.getElementById("closeFormButton")
 
-class Library {
-    constructor(books) {
-        this.books = books
-    }
-
-    hasBook(bookId) {
-        return this.books.find((book) => book.id === bookId)
-    }
-
-    flipBookReadStatus(bookIdToUpdate) {
-        let book = this.books.find((book) => book.id === bookIdToUpdate)
-        book.isRead = !(book.isRead)
-    }
-
-    addNewBook(newBookName) {
-        let currentBookNames = this.books.map(book => book.name)
-        let duplicate = currentBookNames.includes(newBookName) 
-        if (duplicate) {
-            return false
-        }
-        
-        let newBook = new Book(newBookName)
-        this.books.push(newBook)
-        return true
-    }
-
-    removeBook(bookIdToDelete) {
-        this.books = this.books.filter(book => book.id != bookIdToDelete)
-    }
-
-}
-
-
-class Book {
-    constructor(name) {
-        this.id = crypto.randomUUID()
-        this.name = name
-    }
-}
+import {Library} from "./library.js"
+import {Book} from "./book.js"
 
 const myLibrary = new Library(
     [
