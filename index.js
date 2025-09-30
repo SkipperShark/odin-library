@@ -7,38 +7,44 @@ const dialog = document.getElementById("newBookDialog")
 const form = document.getElementById("newBookForm")
 const closeFormButton = document.getElementById("closeFormButton")
 
-function Library(books) {
-    this.books = books
+class Library {
+    constructor(books) {
+        this.books = books
+    }
 
-    this.hasBook = function(bookId) {
+    hasBook(bookId) {
         return this.books.find((book) => book.id === bookId)
     }
 
-    this.flipBookReadStatus = function(bookIdToUpdate) {
+    flipBookReadStatus(bookIdToUpdate) {
         let book = this.books.find((book) => book.id === bookIdToUpdate)
         book.isRead = !(book.isRead)
     }
 
-    this.addNewBook = function(newBookName) {
+    addNewBook(newBookName) {
         let currentBookNames = this.books.map(book => book.name)
         let duplicate = currentBookNames.includes(newBookName) 
         if (duplicate) {
             return false
         }
-
+        
         let newBook = new Book(newBookName)
         this.books.push(newBook)
         return true
     }
 
-    this.removeBook = function(bookIdToDelete) {
+    removeBook(bookIdToDelete) {
         this.books = this.books.filter(book => book.id != bookIdToDelete)
     }
+
 }
 
-function Book(name) {
-    this.id = crypto.randomUUID()
-    this.name = name
+
+class Book {
+    constructor(name) {
+        this.id = crypto.randomUUID()
+        this.name = name
+    }
 }
 
 const myLibrary = new Library(
